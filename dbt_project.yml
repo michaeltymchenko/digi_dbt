@@ -1,0 +1,16 @@
+name: digi_dbt
+version: "1.0"
+config-version: 2
+
+profile: digi_dbt
+
+model-paths: ["models"]
+
+models:
+  digi_dbt:
+    staging:
+      +materialized: view
+      +schema: DIGI_SCHEMA
+    marts:
+      +materialized: table
+      +schema: DIGI_SCHEMA
